@@ -1,0 +1,28 @@
+server:
+  port: 8443
+  servlet:
+    context: "/freestyle"
+
+spring:
+  application:
+    name: freestyle api
+
+  datasource:
+    platform: postgres
+    driverClassName: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: admin
+    password: admin
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+      dialect: org.hibernate.dialect.PostgreSQLDialect
+      format-sql: true
+      show-sql: true
+
+logging: # <--- Adicione esta seção
+  level:
+    # Mostra todas as instruções SQL executadas (SELECT, INSERT, UPDATE, DELETE)
+    org.hibernate.SQL: DEBUG
+    # Mostra os valores dos parâmetros ligados (os ? nas instruções SQL preparadas)
+    org.hibernate.orm.jdbc.bind: TRACE
